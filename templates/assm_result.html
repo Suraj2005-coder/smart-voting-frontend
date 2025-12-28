@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Smart Voting System - Voting Result</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="static/img/favicon.ico" rel="icon">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS Libraries -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="static/css/style.css" rel="stylesheet">
+
+    <style>
+        body{
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+        }
+
+        .hero-container{
+            padding-top: 120px;
+            padding-bottom: 50px;
+        }
+
+        .vote-card{
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 3px 12px rgba(0,0,0,0.10);
+            margin: 15px;
+            width: 180px;
+            transition: 0.3s;
+        }
+
+        .vote-card:hover{
+            transform: translateY(-5px);
+        }
+
+        .vote-card img{
+            width: 100px;
+            height: 100px;
+            margin-bottom: 10px;
+        }
+
+        .quote-box{
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #34495e;
+        }
+
+        .instruction-box{
+            font-size: 14px;
+            color: #5e6e82;
+            margin-bottom: 35px;
+        }
+
+        .back-btn{
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar navbar-expand-lg bg-dark navbar-dark">
+    <div class="container-fluid">
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+            <div class="navbar-nav ml-auto">
+                <a href="{{ url_for('home') }}" class="nav-item nav-link">Home</a>
+                <a href="{{ url_for('admin') }}" class="nav-item nav-link">Admin</a>
+                <a href="{{ url_for('train') }}" class="nav-item nav-link">Train</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN RESULTS SECTION -->
+<div class="container hero-container">
+
+    <h2 class="text-center font-weight-bold mb-3">Assembly Elections Voting Results - {{ village }}</h2>
+    
+    <p class="text-center quote-box">
+        “Your Voice. Your Power. Your Future.”
+    </p>
+
+    <p class="text-center instruction-box">
+        Below are the live vote results for each candidate. Every vote matters!
+    </p>
+
+    <div class="row justify-content-center">
+
+       <div class="row justify-content-center">
+
+    {% for i in range(noms|length) %}
+    <div class="vote-card">
+        <p>Votes: {{ freq[i] }}</p>
+        <img src="/static/logos/{{ noms[i] }}" alt="Candidate">
+    </div>
+    {% endfor %}
+
+</div>
+
+
+    <!-- BACK BUTTON -->
+    <div class="text-center back-btn">
+        <form action="{{ url_for('home') }}">
+            <button class="btn btn-primary px-4 py-2">Back to Home</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
